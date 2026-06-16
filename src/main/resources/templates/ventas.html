@@ -1,0 +1,60 @@
+
+<div th:fragment="content">
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h3 class="mb-3">Informe de ventas</h3>
+
+            <form th:action="@{/informe}" method="get" class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha inicio</label>
+                    <input type="date" name="fecha1" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha fin</label>
+                    <input type="date" name="fecha2" class="form-control">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">Informe</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div th:if="${ventas}">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="mb-3">Resultados</h4>
+
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Libro</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="v:${ventas}">
+                            <td th:text="${v.cliente.usuario}"></td>
+                            <td th:text="${v.libro.titulo}"></td>
+                            <td th:text="${#temporals.format(v.fecha,'dd/MM/yyyy')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/goLogin}" class="btn btn-secondary mt-4">Volver</a>
+
+</div>

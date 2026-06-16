@@ -1,0 +1,114 @@
+
+<div th:fragment="content">
+
+    <h2 class="mb-4" th:text="${session.cliente.usuario}"></h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form th:action="@{/libros}" method="get" class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Seleccione Tema</label>
+                    <select name="temaSel" class="form-select">
+                        <option value="0" th:selected="${idTemaSel==0}">-Todos-</option>
+                        <option th:each="c:${temas}"
+                                th:selected="${idTemaSel==c.idTema}"
+                                th:text="${c.tema}"
+                                th:value="${c.idTema}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-primary w-100">Ver libros</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- LISTA DE LIBROS -->
+    <div th:if="${libros}">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">Libros disponibles</h4>
+
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Precio</th>
+                            <th>Tema</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="a:${libros}">
+                            <td th:text="${a.titulo}"></td>
+                            <td th:text="${a.autor}"></td>
+                            <td th:text="${a.precio}"></td>
+                            <td th:text="${a.temaDto.tema}"></td>
+                            <td>
+                                <a class="btn btn-success btn-sm"
+                                   th:href="@{agregar(temaSel=${idTemaSel},isbn=${a.isbn})}">
+                                   Agregar
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRITO -->
+    <div th:if="${session.carrito}">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">Carrito</h4>
+
+                <table class="table table-bordered">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Precio</th>
+                            <th>Tema</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="a,i:${session.carrito}">
+                            <td th:text="${a.titulo}"></td>
+                            <td th:text="${a.autor}"></td>
+                            <td th:text="${a.precio}"></td>
+                            <td th:text="${a.temaDto.tema}"></td>
+                            <td>
+                                <a class="btn btn-danger btn-sm"
+                                   th:href="@{quitar(temaSel=${idTemaSel},posicion=${i.index})}">
+                                   Quitar
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <a th:href="@{/goLogin}" class="btn btn-primary mt-3">Realizar compra</a>
+
+            </div>
+        </div>
+    </div>
+
+    <a href="goLogin" class="btn btn-secondary">Volver</a>
+
+</div>
+
+
